@@ -1,0 +1,20 @@
+name = "grail-war-bot"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+# Keep variables set in the Cloudflare dashboard (APP_ID) across deploys.
+keep_vars = true
+
+[vars]
+MIN_PLAYERS = "4"
+
+[[durable_objects.bindings]]
+name = "MATCH"
+class_name = "Match"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Match"]
+
+
+# Secrets (Cloudflare dashboard > Worker > Settings > Variables and Secrets): PUBLIC_KEY, BOT_TOKEN, SETUP_KEY
+# Profiles/inventories will live in Durable Object SQLite storage (no D1 needed).
